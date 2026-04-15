@@ -1,5 +1,7 @@
 package com.blog.exception;
 
+import com.blog.constant.ErrorCodeConstants;
+
 public class BusinessException extends RuntimeException {
 
     private static final long serialVersionUID = 1L;
@@ -10,7 +12,7 @@ public class BusinessException extends RuntimeException {
 
     public BusinessException(String message) {
         super(message);
-        this.code = 500;
+        this.code = ErrorCodeConstants.ERROR_CODE;
         this.message = message;
     }
 

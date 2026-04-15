@@ -1,6 +1,7 @@
 package com.blog.exception;
 
 import com.blog.common.Result;
+import com.blog.constant.ErrorCodeConstants;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.validation.BindException;
@@ -19,7 +20,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(Exception.class)
     public Result<Void> handleException(Exception e) {
         log.error("系统异常", e);
-        return Result.error("系统异常，请稍后重试");
+        return Result.error(ErrorCodeConstants.ERROR_MESSAGE);
     }
 
     @ExceptionHandler(BusinessException.class)
@@ -34,7 +35,7 @@ public class GlobalExceptionHandler {
                 .map(FieldError::getDefaultMessage)
                 .collect(Collectors.joining(", "));
         log.warn("参数校验失败: {}", message);
-        return Result.error(400, message);
+        return Result.error(ErrorCodeConstants.PARAM_ERROR_CODE, message);
     }
 
     @ExceptionHandler(BindException.class)
@@ -43,6 +44,6 @@ public class GlobalExceptionHandler {
                 .map(FieldError::getDefaultMessage)
                 .collect(Collectors.joining(", "));
         log.warn("参数绑定失败: {}", message);
-        return Result.error(400, message);
+        return Result.error(ErrorCodeConstants.PARAM_ERROR_CODE, message);
     }
 }
