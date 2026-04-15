@@ -3,6 +3,7 @@ package com.blog.service.impl;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.plugins.pagination.Page;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.blog.constant.CommonConstants;
 import com.blog.constant.ErrorCodeConstants;
 import com.blog.entity.Blog;
 import com.blog.enums.BlogStatusEnum;
@@ -15,18 +16,13 @@ import org.springframework.util.StringUtils;
 @Service
 public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements BlogService {
 
-    private static final int DEFAULT_PAGE_NUM = 1;
-    private static final int DEFAULT_PAGE_SIZE = 10;
-    private static final int DEFAULT_VIEWS = 0;
-    private static final int DEFAULT_LIKES = 0;
-
     @Override
     public Page<Blog> getBlogPage(Integer pageNum, Integer pageSize, Long userId) {
         if (pageNum == null || pageNum < 1) {
-            pageNum = DEFAULT_PAGE_NUM;
+            pageNum = CommonConstants.DEFAULT_PAGE_NUM;
         }
         if (pageSize == null || pageSize < 1) {
-            pageSize = DEFAULT_PAGE_SIZE;
+            pageSize = CommonConstants.DEFAULT_PAGE_SIZE;
         }
 
         Page<Blog> page = new Page<>(pageNum, pageSize);
@@ -52,7 +48,7 @@ public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements Bl
         }
 
         if (blog.getViews() == null) {
-            blog.setViews(DEFAULT_VIEWS);
+            blog.setViews(CommonConstants.DEFAULT_VIEWS);
         }
         blog.setViews(blog.getViews() + 1);
         updateById(blog);
@@ -82,10 +78,10 @@ public class BlogServiceImpl extends ServiceImpl<BlogMapper, Blog> implements Bl
             blog.setStatus(BlogStatusEnum.PUBLISHED.getCode());
         }
         if (blog.getViews() == null) {
-            blog.setViews(DEFAULT_VIEWS);
+            blog.setViews(CommonConstants.DEFAULT_VIEWS);
         }
         if (blog.getLikes() == null) {
-            blog.setLikes(DEFAULT_LIKES);
+            blog.setLikes(CommonConstants.DEFAULT_LIKES);
         }
 
         return save(blog);
