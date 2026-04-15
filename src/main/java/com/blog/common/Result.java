@@ -1,5 +1,6 @@
 package com.blog.common;
 
+import com.blog.constant.ErrorCodeConstants;
 import lombok.Data;
 
 import java.io.Serializable;
@@ -25,19 +26,19 @@ public class Result<T> implements Serializable {
     }
 
     public static <T> Result<T> success() {
-        return new Result<>(200, "操作成功", null);
+        return new Result<>(ErrorCodeConstants.SUCCESS_CODE, ErrorCodeConstants.SUCCESS_MESSAGE, null);
     }
 
     public static <T> Result<T> success(T data) {
-        return new Result<>(200, "操作成功", data);
+        return new Result<>(ErrorCodeConstants.SUCCESS_CODE, ErrorCodeConstants.SUCCESS_MESSAGE, data);
     }
 
     public static <T> Result<T> success(String message, T data) {
-        return new Result<>(200, message, data);
+        return new Result<>(ErrorCodeConstants.SUCCESS_CODE, message, data);
     }
 
     public static <T> Result<T> error(String message) {
-        return new Result<>(500, message, null);
+        return new Result<>(ErrorCodeConstants.ERROR_CODE, message, null);
     }
 
     public static <T> Result<T> error(Integer code, String message) {

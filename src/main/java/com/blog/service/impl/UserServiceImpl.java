@@ -3,6 +3,7 @@ package com.blog.service.impl;
 import cn.hutool.crypto.digest.BCrypt;
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
+import com.blog.constant.ErrorCodeConstants;
 import com.blog.entity.User;
 import com.blog.exception.BusinessException;
 import com.blog.mapper.UserMapper;
@@ -16,16 +17,16 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Override
     public User login(String username, String password) {
         if (!StringUtils.hasText(username) || !StringUtils.hasText(password)) {
-            throw new BusinessException("用户名或密码不能为空");
+            throw new BusinessException(ErrorCodeConstants.USERNAME_OR_PASSWORD_EMPTY);
         }
 
         User user = getByUsername(username);
         if (user == null) {
-            throw new BusinessException("用户不存在");
+            throw new BusinessException(ErrorCodeConstants.USER_NOT_EXIST);
         }
 
         if (!BCrypt.checkpw(password, user.getPassword())) {
-            throw new BusinessException("密码错误");
+            throw new BusinessException(ErrorCodeConstants.PASSWORD_ERROR);
         }
 
         user.setPassword(null);
@@ -35,20 +36,20 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Override
     public boolean register(User user) {
         if (user == null) {
-            throw new BusinessException("用户信息不能为空");
+            throw new BusinessException(ErrorCodeConstants.USER_INFO_EMPTY);
         }
 
         if (!StringUtils.hasText(user.getUsername())) {
-            throw new BusinessException("用户名不能为空");
+            throw new BusinessException(ErrorCodeConstants.USERNAME_EMPTY);
         }
 
         if (!StringUtils.hasText(user.getPassword())) {
-            throw new BusinessException("密码不能为空");
+            throw new BusinessException(ErrorCodeConstants.PASSWORD_EMPTY);
         }
 
         User existUser = getByUsername(user.getUsername());
         if (existUser != null) {
-            throw new BusinessException("用户名已存在");
+            throw new BusinessException(ErrorCodeConstants.USERNAME_EXIST);
         }
 
         user.setPassword(BCrypt.hashpw(user.getPassword()));
@@ -73,12 +74,12 @@ public class UserServiceImpl extends ServiceImpl<UserMapper, User> implements Us
     @Override
     public boolean updateUserInfo(User user) {
         if (user == null || user.getId() == null) {
-            throw new BusinessException("用户信息不能为空");
+            throw new BusinessException(ErrorCodeConstants.USER_INFO_EMPTY);
         }
 
         User existUser = getById(user.getId());
         if (existUser == null) {
-            throw new BusinessException("用户不存在");
+            throw new BusinessException(ErrorCodeConstants.USER_NOT_EXIST);
         }
 
         user.setPassword(null);
